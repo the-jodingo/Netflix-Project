@@ -2,7 +2,7 @@
 
 A Netflix-style sign-in page, packaged as a Java web application (WAR) with Maven. A Jenkins pipeline clones it, builds it and deploys it to Apache Tomcat. It is a practice project for learning CI/CD with Jenkins.
 
-> **Disclaimer:** This is an educational project and is not affiliated with Netflix. The sign-in form is only a demo page: it has no backend and sends data nowhere (`action="#"`). Never use it to collect real credentials. The page design is based on a free template by CodingNepal.
+> This is an educational project, not affiliated with Netflix. The page design is based on a free template by CodingNepal.
 
 ## Contents
 
