@@ -38,17 +38,19 @@ flowchart LR
     A["Developer pushes code"] --> B["GitHub repository"]
     B --> C["Jenkins<br/>Stage 1: Clone"]
     C --> D["Stage 2: Maven build<br/>target/NETFLIX-1.2.4.war"]
-    D --> E["Stage 3: Copy WAR to<br/>Tomcat webapps/"]
+    D --> S["Stage 3: SonarQube scan<br/>(planned)"]
+    S --> E["Stage 4: Copy WAR to<br/>Tomcat webapps/"]
     E --> F["Tomcat serves<br/>http://server:8080/NETFLIX-1.2.4/"]
 ```
 
-The pipeline is built up in three steps (see the `Script` file):
+The pipeline has three working stages (see the `Script` file), with a SonarQube scan planned before deployment:
 
 | Stage | What it does |
 |---|---|
 | 1. Clone the Code | Pulls the source from GitHub |
 | 2. Maven Build | Runs `mvn clean package -DskipTests` to produce the WAR |
-| 3. Deployment Stage | Copies the WAR into Tomcat's `webapps/` folder; Tomcat deploys it automatically |
+| 3. SonarQube Scan (planned) | Checks the code for bugs, security issues, and quality problems before deployment |
+| 4. Deployment Stage | Copies the WAR into Tomcat's `webapps/` folder; Tomcat deploys it automatically |
 
 ## Project structure
 
