@@ -1,11 +1,28 @@
 # Netflix Project: Jenkins CI/CD Pipeline
 
-A Netflix-style sign-in page, packaged as a Java web application (WAR) with Maven. A Jenkins pipeline clones it, builds it and deploys it to Apache Tomcat. It is a practice project for learning CI/CD with Jenkins.
+A practice project for learning CI/CD with Jenkins. Maven packages a Netflix-style sign-in page as a Java web app (WAR), and a Jenkins pipeline builds it and deploys it to Apache Tomcat.
 
-> This is an educational project, not affiliated with Netflix. The page design is based on a free template by CodingNepal.
+The page is a visual demo only. There are no accounts, database, or movies, and the form doesn't send or save anything.
+
+> **Educational use only.** This project is not affiliated with Netflix. The page design is based on a free template by CodingNepal. Keep your copy on your own computer or a restricted test server, because a public copy could be mistaken for the real sign-in page. Never enter a real password.
+
+## Quick start
+
+With JDK 17 or newer, Maven, and Tomcat 9 installed:
+
+```bash
+git clone https://github.com/the-jodingo/Netflix-Project.git
+cd Netflix-Project
+mvn clean package -DskipTests
+cp target/NETFLIX-1.2.4.war <TOMCAT_HOME>/webapps/
+<TOMCAT_HOME>/bin/startup.sh
+```
+
+Replace `<TOMCAT_HOME>` with your Tomcat folder, then open <http://localhost:8080/NETFLIX-1.2.4/>. For more detail, see [Run it locally](#run-it-locally).
 
 ## Contents
 
+- [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [Project structure](#project-structure)
 - [Requirements](#requirements)
@@ -44,7 +61,7 @@ Netflix-Project/
 └── src/
     ├── main/
     │   ├── java/in/javahome/myweb/controller/
-    │   │   └── Calculator.java      # Sample Java class
+    │   │   └── Calculator.java      # Sample class (not used by the page)
     │   └── webapp/
     │       ├── index.jsp            # The sign-in page
     │       ├── style.css            # Page styling
@@ -64,7 +81,7 @@ Netflix-Project/
 | Jenkins | any recent LTS | Running the pipeline |
 | Linux server | for example Ubuntu on AWS EC2 | Hosting Jenkins and Tomcat |
 
-The server needs inbound access on port `8080` (Jenkins) and the Tomcat port. Jenkins and Tomcat both default to `8080`, so if they run on the same machine, move Tomcat to another port such as `8081` (see [Troubleshooting](#troubleshooting)).
+The server needs inbound access on port `8080` (Jenkins) and the Tomcat port. Limit both to your own IP address, for example with an AWS security group. Jenkins and Tomcat both default to `8080`, so if they run on the same machine, move Tomcat to another port such as `8081` (see [Troubleshooting](#troubleshooting)).
 
 Internet access is needed on the first build, when Maven downloads dependencies.
 
@@ -119,8 +136,7 @@ sudo apt install -y openjdk-17-jdk git
 ### 2. Configure Jenkins
 
 1. **Maven tool:** go to *Manage Jenkins > Tools > Maven installations*, click *Add Maven*, name it exactly `maven s/w` and tick *Install automatically*. The pipeline refers to this name.
-2. **GitHub credentials** (only needed for a private repository): go to *Manage Jenkins > Credentials*, add a *Username with password* entry using your GitHub username and a personal access token, and set its ID to `git-creds`.
-3. **Plugins:** make sure *Pipeline*, *Git* and *Workspace Cleanup* are installed (*Manage Jenkins > Plugins*). `cleanWs()` needs Workspace Cleanup.
+2. **Plugins:** make sure *Pipeline*, *Git* and *Workspace Cleanup* are installed (*Manage Jenkins > Plugins*). `cleanWs()` needs Workspace Cleanup.
 
 ### 3. Allow Jenkins to copy the WAR
 
@@ -136,7 +152,7 @@ and add this line at the end:
 jenkins ALL=(ALL) NOPASSWD: /bin/cp
 ```
 
-A safer alternative is to give the `jenkins` user write access to Tomcat's `webapps/` folder and drop `sudo` from the pipeline.
+**Security note:** this rule lets Jenkins overwrite any file on the server, so use it only on a throwaway practice server. A safer alternative is to give the `jenkins` user write access to Tomcat's `webapps/` folder and drop `sudo` from the pipeline.
 
 ### 4. Create the pipeline job
 
@@ -160,8 +176,7 @@ pipeline {
     stages {
         stage('Clone the Code') {
             steps {
-                git branch: 'main',
-                    credentialsId: 'git-creds',
+                git branch: 'master',
                     url: 'https://github.com/the-jodingo/Netflix-Project.git'
             }
         }
@@ -189,7 +204,7 @@ pipeline {
 
 The `Script` file contains the same pipeline built up one stage at a time, which is useful for learning. Note that its deploy stage copies `NETFLIX-1.2.2.war` from an old version; the wildcard `NETFLIX-*.war` above works for any version.
 
-If the repository is public, you can remove the `credentialsId` line.
+This repository is public, so Jenkins needs no GitHub credentials. For a private copy, add a `credentialsId` to the `git` step.
 
 ### 5. Check the result
 
