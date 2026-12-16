@@ -6,6 +6,8 @@ The page is a visual demo only. There are no accounts, database, or movies, and 
 
 > **Educational use only.** This project is not affiliated with Netflix. The page design is based on a free template by CodingNepal. Keep your copy on your own computer or a restricted test server, because a public copy could be mistaken for the real sign-in page. Never enter a real password.
 
+![Animated architecture diagram: Netflix Project: Jenkins to Tomcat](docs/images/architecture.svg)
+
 ## Quick start
 
 With JDK 17 or newer, Maven, and Tomcat 9 installed:
