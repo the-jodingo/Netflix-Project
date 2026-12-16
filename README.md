@@ -35,16 +35,6 @@ Replace `<TOMCAT_HOME>` with your Tomcat folder, then open <http://localhost:808
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Developer pushes code"] --> B["GitHub repository"]
-    B --> C["Jenkins<br/>Stage 1: Clone"]
-    C --> D["Stage 2: Maven build<br/>target/NETFLIX-1.2.4.war"]
-    D --> S["Stage 3: SonarQube scan<br/>(planned)"]
-    S --> E["Stage 4: Copy WAR to<br/>Tomcat webapps/"]
-    E --> F["Tomcat serves<br/>http://server:8080/NETFLIX-1.2.4/"]
-```
-
 The pipeline has three working stages (see the `Script` file), with a SonarQube scan planned before deployment:
 
 | Stage | What it does |
